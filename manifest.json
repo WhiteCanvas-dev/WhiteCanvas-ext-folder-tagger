@@ -1,0 +1,40 @@
+{
+  "id": "folder-tagger",
+  "name": "Folder Tagger",
+  "nameKey": "folderTagger.manifest.name",
+  "description": "フォルダを選んで、中のファイルにまとめてタグを付けます。条件を保存して、あとから何度でも付け直せます。",
+  "descriptionKey": "folderTagger.manifest.description",
+  "author": "WhiteCanvas Dev",
+  "version": "0.1.0",
+  "minAppVersion": "0.1.0",
+  "type": "plugin",
+  "permissions": ["media:read", "tags:write"],
+  "entry": "plugins/main.js",
+  "hooks": ["app-started", "library-changed"],
+  "provides": [
+    "folderTagger.sources",
+    "folderTagger.children",
+    "folderTagger.count",
+    "folderTagger.plan",
+    "folderTagger.runJobs",
+    "folderTagger.preview",
+    "folderTagger.tree",
+    "folderTagger.tagNames",
+    "folderTagger.loadRules",
+    "folderTagger.saveRules"
+  ],
+  "pages": {
+    "main": {
+      "html": "pages/main.html",
+      "js": "pages/main.js",
+      "css": "pages/main.css"
+    }
+  },
+  "locales": {
+    "ja": "locales/ja.json",
+    "en": "locales/en.json"
+  },
+  "group": "tools",
+  "tags": ["tag", "folder", "bulk"],
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M13 12h4.5l-1.5-1.5M9 15l2-2\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>"
+}

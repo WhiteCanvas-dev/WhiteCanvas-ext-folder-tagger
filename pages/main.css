@@ -1,0 +1,429 @@
+/* folder-tagger のページタブ（sandbox iframe の中。コアのテーマ変数 --skin-* / --wc-color-* が当たっている） */
+.ft {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr) 240px;
+  min-height: 100%;
+  color: var(--skin-text-primary);
+  background: var(--skin-bg-base);
+  font-size: 13px;
+}
+
+/* 左のツリーと右の保存した条件は、列の高さいっぱいで別々にスクロールする */
+.ft-side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow: auto;
+  padding: 16px 12px;
+  background: var(--skin-bg-surface);
+  box-sizing: border-box;
+}
+
+.ft-side--tree { border-right: 1px solid var(--skin-border); }
+.ft-side--rules { border-left: 1px solid var(--skin-border); }
+
+.ft-rules__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ft-rules__list,
+.ft-folders,
+.ft-tree,
+.ft-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ft-rule {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ft-rule:hover { background: var(--skin-bg-hover, color-mix(in srgb, var(--skin-text-primary) 8%, transparent)); }
+.ft-rule--active { background: color-mix(in srgb, var(--skin-accent) 18%, transparent); }
+
+.ft-rule__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ft-empty {
+  color: var(--skin-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ft-edit {
+  padding: 16px 24px 32px;
+  max-width: 860px;
+}
+
+.ft-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ft-h {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--skin-text-secondary);
+}
+
+.ft-section { margin-top: 18px; }
+
+.ft-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ft-label { color: var(--skin-text-secondary); }
+
+.ft-input {
+  flex: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 6px 8px;
+  color: var(--skin-text-primary);
+  background: var(--skin-bg-base);
+  border: 1px solid var(--skin-border);
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.ft-btn {
+  padding: 5px 12px;
+  color: var(--skin-text-primary);
+  background: var(--skin-bg-surface);
+  border: 1px solid var(--skin-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ft-btn:disabled { opacity: 0.45; cursor: default; }
+.ft-btn--primary { color: #fff; background: var(--skin-accent); border-color: var(--skin-accent); }
+.ft-btn--small { padding: 2px 8px; font-size: 12px; }
+.ft-btn--danger { color: var(--wc-color-danger); }
+
+.ft-folder {
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  background: var(--skin-bg-surface);
+  border: 1px solid var(--skin-border);
+  border-radius: 8px;
+}
+
+.ft-folder__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ft-folder__path {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ft-folder__excludes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 6px;
+  padding-left: 4px;
+  font-size: 12px;
+  color: var(--skin-text-secondary);
+}
+
+.ft-folder__excludes label { display: inline-flex; align-items: center; gap: 4px; color: var(--skin-text-primary); }
+
+/* 「直下だけ」の小さなチェック（ふだんは付けない。付けたときだけ文字を濃くする） */
+.ft-direct {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--skin-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ft-direct input { margin: 0; accent-color: var(--skin-accent); cursor: pointer; }
+.ft-direct:has(input:checked) { color: var(--skin-text-primary); }
+
+/* タグと入力欄を 1 つの枠に並べる（入力欄と同じ見た目の枠。空いた所を押すと入力欄にフォーカス） */
+.ft-tagbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 640px;
+  min-height: 34px;
+  padding: 4px 6px;
+  background: var(--skin-bg-base);
+  border: 1px solid var(--skin-border);
+  border-radius: 6px;
+  box-sizing: border-box;
+  cursor: text;
+}
+
+.ft-tagbox:focus-within { border-color: var(--skin-accent); }
+
+.ft-tags {
+  display: contents;
+}
+
+.ft-tagbox__input {
+  flex: 1;
+  min-width: 180px;
+  padding: 3px 2px;
+  color: var(--skin-text-primary);
+  background: none;
+  border: none;
+  outline: none;
+}
+
+.ft-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 2px 2px 10px;
+  background: color-mix(in srgb, var(--skin-accent) 18%, transparent);
+  border-radius: 999px;
+}
+
+/* 名前を押すと書き直せる */
+.ft-tag__name { cursor: pointer; }
+.ft-tag:hover { background: color-mix(in srgb, var(--skin-accent) 28%, transparent); }
+
+.ft-tag button {
+  padding: 0 6px;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* 書き直している間のタグ（入力欄に変わる） */
+.ft-tag-edit {
+  min-width: 120px;
+  padding: 2px 8px;
+  color: var(--skin-text-primary);
+  background: var(--skin-bg-surface);
+  border: 1px solid var(--skin-accent);
+  border-radius: 999px;
+  outline: none;
+}
+
+.ft-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--skin-border);
+}
+
+.ft-count strong { margin-left: 8px; font-size: 15px; }
+.ft-count--stale strong { opacity: 0.5; }
+.ft-footer__buttons { display: flex; gap: 8px; }
+
+.ft-confirm {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--wc-color-warning) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wc-color-warning) 45%, transparent);
+  border-radius: 8px;
+}
+
+.ft-confirm[hidden] { display: none; }
+.ft-confirm span { flex: 1; min-width: 200px; }
+
+.ft-status {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  color: var(--skin-text-secondary);
+}
+
+.ft-status--error { color: var(--wc-color-danger); }
+
+.ft-tree ul { padding-left: 18px; }
+
+.ft-node {
+  display: flex;
+  min-height: 26px;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+}
+
+.ft-node__toggle {
+  width: 20px;
+  padding: 0;
+  color: var(--skin-text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* 名前を押しても開閉する（▸ と同じ） */
+.ft-node__name { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: pointer; border-radius: 4px; padding: 1px 4px; }
+.ft-node__name:hover { background: color-mix(in srgb, var(--skin-text-primary) 8%, transparent); }
+.ft-node__source { font-weight: 700; }
+
+.ft-node__name--leaf { cursor: default; }
+.ft-node__name--leaf:hover { background: none; }
+
+/* ツリーのチェック（付ける = 中のフォルダも全部入る・外す = 除外） */
+.ft-node__check {
+  margin: 0 4px 0 0;
+  accent-color: var(--skin-accent);
+  cursor: pointer;
+}
+
+/* 除外したフォルダ（× で除外をやめる） */
+.ft-exclude {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 2px 1px 8px;
+  color: var(--skin-text-primary);
+  background: color-mix(in srgb, var(--skin-text-primary) 8%, transparent);
+  border-radius: 999px;
+}
+
+.ft-exclude button {
+  padding: 0 5px;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ── フォルダ名の特別なタグ ── */
+/* 特別なタグは、ふつうのタグと色を変えて見分ける（中の「1 つ下」などの札も同じ色） */
+.ft-tag--special { background: color-mix(in srgb, var(--wc-color-info) 18%, transparent); }
+.ft-tag--special:hover { background: color-mix(in srgb, var(--wc-color-info) 28%, transparent); }
+.ft-token {
+  display: inline-block;
+  margin: 0 1px;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 11px;
+  color: var(--skin-text-primary);
+  background: color-mix(in srgb, var(--wc-color-info) 35%, transparent);
+}
+.ft-tagtools { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.ft-hint { font-size: 12px; color: var(--skin-text-secondary); }
+.ft-menuwrap { position: relative; }
+.ft-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
+  padding: 4px;
+  background: var(--skin-bg-surface);
+  border: 1px solid var(--skin-border);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+}
+.ft-menu[hidden] { display: none; }
+.ft-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  color: var(--skin-text-primary);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.ft-menu__item:hover { background: color-mix(in srgb, var(--skin-text-primary) 8%, transparent); }
+.ft-menu__item .ft-token { min-width: 44px; text-align: center; }
+.ft-preview {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--skin-text-secondary);
+}
+.ft-statusrow { display: flex; align-items: center; gap: 8px; }
+.ft-statusrow .ft-status { flex: 1; }
+.ft-menu__sep { margin: 4px 0; border: 0; border-top: 1px solid var(--skin-border); }
+
+/* ── 適用の前の確かめ（フォルダの木と、付くタグ） ── */
+.ft-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.5);
+}
+.ft-modal[hidden] { display: none; }
+.ft-modal__box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(820px, 92vw);
+  max-height: 86vh;
+  padding: 18px 20px;
+  background: var(--skin-bg-surface);
+  border: 1px solid var(--skin-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.4);
+}
+.ft-modal__title { margin: 0; font-size: 16px; }
+.ft-modal__count, .ft-modal__common { margin: 0; }
+.ft-modal__common[hidden] { display: none; }
+.ft-modal__tree {
+  flex: 1;
+  min-height: 120px;
+  margin: 4px 0 0;
+  padding: 6px 4px;
+  overflow: auto;
+  list-style: none;
+  background: var(--skin-bg-base);
+  border: 1px solid var(--skin-border);
+  border-radius: 6px;
+}
+.ft-modal__tree ul { margin: 0; padding-left: 18px; list-style: none; }
+.ft-modal__row { display: flex; align-items: center; gap: 6px; min-height: 26px; padding: 1px 4px; border-radius: 4px; }
+.ft-modal__row:hover { background: color-mix(in srgb, var(--skin-text-primary) 6%, transparent); }
+.ft-modal__name { flex: 0 0 auto; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ft-modal__tags { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.ft-modal__row--empty .ft-modal__name, .ft-modal__row--excluded .ft-modal__name { color: var(--skin-text-secondary); }
+.ft-modal__row--excluded .ft-modal__name { text-decoration: line-through; }
+.ft-modal__note { font-size: 12px; color: var(--skin-text-secondary); }
+.ft-chip {
+  padding: 1px 8px;
+  font-size: 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--wc-color-info) 22%, transparent);
+}
+.ft-modal__buttons { display: flex; justify-content: flex-end; gap: 8px; }

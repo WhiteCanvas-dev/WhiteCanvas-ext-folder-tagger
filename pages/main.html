@@ -1,0 +1,85 @@
+<div class="ft">
+  <aside class="ft-side ft-side--tree">
+    <h2 class="ft-h" data-i18n="folderTagger.tree.heading"></h2>
+    <ul class="ft-tree" id="ft-tree"></ul>
+  </aside>
+
+  <main class="ft-edit">
+    <h1 class="ft-title" data-i18n="folderTagger.title"></h1>
+
+    <label class="ft-field">
+      <span class="ft-label" data-i18n="folderTagger.edit.name"></span>
+      <input type="text" class="ft-input" id="ft-name" maxlength="100" />
+    </label>
+
+    <section class="ft-section">
+      <h2 class="ft-h" data-i18n="folderTagger.edit.folders"></h2>
+      <ul class="ft-folders" id="ft-folders"></ul>
+    </section>
+
+    <section class="ft-section">
+      <h2 class="ft-h" data-i18n="folderTagger.edit.tags"></h2>
+      <!-- タグと入力欄を 1 つの枠に並べる（打った文字がその場でタグになり、タグを押すと書き直せる） -->
+      <div class="ft-tagbox" id="ft-tagbox">
+        <span class="ft-tags" id="ft-tags"></span>
+        <input type="text" class="ft-tagbox__input" id="ft-tag-input" list="ft-tag-list" autocomplete="off" />
+      </div>
+      <datalist id="ft-tag-list"></datalist>
+      <!-- フォルダ名の特別なタグ（{down1}〜 = 選んだフォルダから n 個下・{folder} = 直上）を入れるメニューと、付くタグの例 -->
+      <div class="ft-tagtools">
+        <div class="ft-menuwrap">
+          <button type="button" class="ft-btn ft-btn--small" id="ft-token-btn" aria-haspopup="menu" aria-expanded="false"></button>
+          <div class="ft-menu" id="ft-token-menu" role="menu" hidden></div>
+        </div>
+        <span class="ft-hint" data-i18n="folderTagger.token.hint"></span>
+      </div>
+      <p class="ft-preview" id="ft-preview" hidden></p>
+    </section>
+
+    <div class="ft-footer">
+      <div class="ft-count">
+        <span class="ft-label" data-i18n="folderTagger.count.label"></span>
+        <strong id="ft-count"></strong>
+      </div>
+      <div class="ft-footer__buttons">
+        <button type="button" class="ft-btn" id="ft-save" data-i18n="folderTagger.edit.save"></button>
+        <button type="button" class="ft-btn ft-btn--primary" id="ft-apply" data-i18n="folderTagger.edit.apply" disabled></button>
+      </div>
+    </div>
+
+    <div class="ft-confirm" id="ft-confirm" role="alertdialog" hidden>
+      <span id="ft-confirm-text"></span>
+      <button type="button" class="ft-btn ft-btn--primary" id="ft-confirm-ok" data-i18n="folderTagger.confirm.ok"></button>
+      <button type="button" class="ft-btn" id="ft-confirm-cancel" data-i18n="folderTagger.confirm.cancel"></button>
+    </div>
+    <div class="ft-statusrow">
+      <p class="ft-status" id="ft-status" role="status" aria-live="polite"></p>
+      <button type="button" class="ft-btn ft-btn--small" id="ft-stop" data-i18n="folderTagger.result.stop" hidden></button>
+    </div>
+
+  </main>
+
+  <!-- 適用の前の確かめ: フォルダの木に、そのフォルダに直に置いたファイルに付くタグを並べる -->
+  <div class="ft-modal" id="ft-modal" hidden>
+    <div class="ft-modal__box" role="dialog" aria-modal="true" aria-labelledby="ft-modal-title">
+      <h2 class="ft-modal__title" id="ft-modal-title" data-i18n="folderTagger.modal.title"></h2>
+      <p class="ft-modal__count" id="ft-modal-count"></p>
+      <p class="ft-modal__common" id="ft-modal-common"></p>
+      <ul class="ft-modal__tree" id="ft-modal-tree"></ul>
+      <p class="ft-hint" data-i18n="folderTagger.modal.hint"></p>
+      <div class="ft-modal__buttons">
+        <button type="button" class="ft-btn" id="ft-modal-cancel" data-i18n="folderTagger.confirm.cancel"></button>
+        <button type="button" class="ft-btn ft-btn--primary" id="ft-modal-ok" data-i18n="folderTagger.confirm.ok"></button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="ft-side ft-side--rules">
+    <h2 class="ft-h" data-i18n="folderTagger.rules.heading"></h2>
+    <div class="ft-rules__actions">
+      <button type="button" class="ft-btn" id="ft-new" data-i18n="folderTagger.rules.new"></button>
+      <button type="button" class="ft-btn" id="ft-apply-checked" data-i18n="folderTagger.rules.applyChecked" disabled></button>
+    </div>
+    <ul class="ft-rules__list" id="ft-rules"></ul>
+  </aside>
+</div>
